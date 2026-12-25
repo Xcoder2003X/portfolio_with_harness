@@ -1,0 +1,5 @@
+resume/
+.env
+node_modules/
+target/
+dist/

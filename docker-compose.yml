@@ -1,0 +1,32 @@
+﻿services:
+  backend:
+    build:
+      context: ./backend
+    environment:
+      PORTFOLIO_CONTENT_PATH: ${PORTFOLIO_CONTENT_PATH:-/app/content/portfolio.json}
+      PORTFOLIO_CV_PATH: ${PORTFOLIO_CV_PATH:-/app/content/cv.pdf}
+      FRONTEND_ORIGIN: ${FRONTEND_ORIGIN:-http://localhost:8081}
+      CONTACT_TO: ${CONTACT_TO:-}
+      CONTACT_SUBJECT_PREFIX: ${CONTACT_SUBJECT_PREFIX:-[Portfolio Contact]}
+      CONTACT_MAX_REQUESTS: ${CONTACT_MAX_REQUESTS:-5}
+      CONTACT_WINDOW_SECONDS: ${CONTACT_WINDOW_SECONDS:-600}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
+      SMTP_AUTH: ${SMTP_AUTH:-true}
+      SMTP_STARTTLS: ${SMTP_STARTTLS:-true}
+    volumes:
+      - ./content:/app/content:ro
+    ports:
+      - "8080:8080"
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-http://localhost:8080}
+    ports:
+      - "8081:80"
+    depends_on:
+      - backend

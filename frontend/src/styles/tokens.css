@@ -1,0 +1,22 @@
+:root {
+  /* Direction B — Technical / Product */
+  --bg: #0f141b;
+  --surface: #171d26;
+  --surface-2: #1d2632;
+  --text: #edf2f7;
+  --muted: #a8b3c2;
+  --border: #2a3442;
+  --accent: #4cc9a6;
+  --accent-ink: #0f141b;
+  --error: #f97066;
+  --error-bg: #3a1d1d;
+
+  --font-heading: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --radius: 12px;
+  --radius-sm: 8px;
+  --max-width: 1160px;
+  --transition: 160ms ease;
+}
