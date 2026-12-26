@@ -81,19 +81,23 @@ public class PortfolioContentService {
             }
         }
 
-        if (!found) {
-            // Last resort: try to find any portfolio.json on the filesystem
-            try {
-                java.util.stream.Stream<Path> paths = java.nio.file.Files.walk(java.nio.file.Paths.get("/"));
-                paths.filter(p -> p.getFileName().toString().equals("portfolio.json"))
-                     .findFirst().ifPresent(p -> {
-                        this.contentPath = p.toAbsolutePath().toString();
-                        foundPath = p;
-                        found = true;
-                        log.info("Found portfolio content via wildcard search: {}", p);
-                    });
+       if (!found) {
+            // Last resort: search inside /app instead of the whole Linux "/" filesystem
+            try (java.util.stream.Stream<Path> paths = Files.walk(Path.of("/app"))) {
+                Path matched = paths
+                        .filter(Files::isRegularFile)
+                        .filter(p -> p.getFileName().toString().equals("portfolio.json"))
+                        .findFirst()
+                        .orElse(null);
+
+                if (matched != null) {
+                    this.contentPath = matched.toAbsolutePath().toString();
+                    foundPath = matched;
+                    found = true;
+                    log.info("Found portfolio content via search: {}", matched);
+                }
             } catch (Exception e) {
-                // ignore
+                log.warn("Fallback search in /app failed", e);
             }
         }
 
