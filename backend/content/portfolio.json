@@ -1,0 +1,207 @@
+{
+  "profile": {
+    "name": "Ayoub Ait Chikh",
+    "role": "Full-Stack & Cloud/DevOps Engineer (Java, TypeScript, AI)",
+    "pitch": "State-certified Computer Engineering graduate (ENSA Oujda, class of 2026) building end-to-end products across backend, web, and cloud. Hands-on with Java/Spring Boot, TypeScript/React/Next.js, PostgreSQL, Docker/Kubernetes, Terraform/Ansible, and CI/CD (Harness, GitLab CI, Jenkins). Applies AI pragmatically for productivity—using LLMs, RAG, embeddings, and vector databases in real projects such as a GDPR compliance assistant and an AI-powered interview practice app.",
+    "secondaryPitch": "DevOps foundation from banking microservices work (Consul, Keycloak) and AWS hands-on labs: infrastructure as code, automation, reliable deployments, and observability basics.",
+    "email": "ayoub.aitchikh23@ump.ac.ma",
+    "location": "",
+    "availability": "Open to Casablanca and remote",
+    "spokenLanguages": [
+      "Arabic (Native)",
+      "French (Professional)",
+      "English (Professional)"
+    ]
+  },
+  "highlights": [
+    "Full-stack delivery: Java/Spring Boot + TypeScript/React/Next.js",
+    "Cloud/DevOps: Docker, Kubernetes, Terraform, Ansible, CI/CD, AWS labs",
+    "Applied AI for productivity: LLMs, RAG, embeddings, and vector databases used in real projects",
+    "Banking microservices experience: Oracle-to-PostgreSQL migration, Consul, Keycloak"
+  ],
+  "projects": [
+    {
+      "title": "Webhook Shield",
+      "year": "2026",
+      "problem": "Reliable, secure delivery of third-party webhooks (e.g., Stripe, GitHub, Shopify) without lost or duplicated events.",
+      "whatIDid": "Built a webhook reliability proxy with constant-time HMAC verification, AES-256-GCM encryption, SSRF protection, a PostgreSQL FOR UPDATE SKIP LOCKED queue preventing duplicates, exponential backoff retries, batch replay of up to 1,000 events, masking of sensitive headers in logs, health and readiness endpoints (healthz/readyz), configurable log levels, PostgreSQL migrations, and unit and integration tests. Handled deployment, applying security best practices and CI/CD automation.",
+      "stack": [
+        "Node.js",
+        "TypeScript",
+        "PostgreSQL",
+        "Docker"
+      ],
+      "links": {
+        "code": "https://github.com/Xcoder2003X/proxy-webhhok",
+        "live": ""
+      }
+    },
+    {
+      "title": "yagfi-back & Open Source",
+      "year": "",
+      "problem": "Help developers discover GitHub \"Good First Issues\" quickly.",
+      "whatIDid": "Built a backend API with caching to search for GitHub \"Good First Issues\" and contributed two open-source pull requests that were merged after maintainer review.",
+      "stack": [
+        "Java",
+        "Spring Boot"
+      ],
+      "links": {
+        "code": "",
+        "live": ""
+      }
+    },
+    {
+      "title": "AI Interviewer",
+      "year": "2025",
+      "problem": "Give developers a practical way to practice technical interviews on demand.",
+      "whatIDid": "Built a technical interview practice web app with configurable LLMs, automatic scoring, and session history; deployed on Vercel. Designed to make interview preparation faster and more consistent through applied AI.",
+      "stack": [
+        "Next.js",
+        "TypeScript",
+        "LLMs"
+      ],
+      "links": {
+        "code": "",
+        "live": ""
+      }
+    }
+  ],
+  "experience": [
+    {
+      "company": "Crédit Agricole du Maroc (CAM / Al Filahi Cash)",
+      "role": "Software Engineering Intern (Final-Year Project)",
+      "dates": "March 2026 – July 2026",
+      "achievements": [
+        "Migrated schemas, stored procedures, and transactional data from Oracle to PostgreSQL for the Transfer and Deposit modules in a staging environment.",
+        "Refactored two PL/SQL procedures into Java with JPA/Hibernate instead of direct JDBC calls, and wrote checks for types, sequences, and NULL values, plus rollback plans.",
+        "Worked within a microservices architecture using Consul for service discovery and Keycloak for authentication and access control."
+      ]
+    },
+    {
+      "company": "Client Projects",
+      "role": "Software Engineering Intern",
+      "dates": "October 2025 – November 2025",
+      "achievements": [
+        "Developed software modules for client projects in an Agile team: business logic, REST API integration, Git version control, and code refactoring."
+      ]
+    },
+    {
+      "company": "AI Conform (SaaS, European market)",
+      "role": "Software Developer",
+      "dates": "March 2025 – June 2025",
+      "achievements": [
+        "Developed a GDPR compliance assessment web application with Spring Boot and React, adding more than 15 JWT-secured REST endpoints.",
+        "Stored chunks and embeddings in a vector database to avoid re-running document chunking and tokenization on every execution, improving processing efficiency.",
+        "Containerized services with Docker, configured Nginx as a reverse proxy, and maintained Git-based CI/CD pipelines."
+      ]
+    }
+  ],
+  "skills": {
+    "languages": [
+      "Java",
+      "TypeScript",
+      "JavaScript (Node.js)",
+      "Python",
+      "SQL"
+    ],
+    "backendAndApis": [
+      "Spring Boot",
+      "Spring Security (JWT)",
+      "JPA/Hibernate",
+      "FastAPI",
+      "Django",
+      "REST APIs",
+      "Microservices",
+      "Kafka"
+    ],
+    "frontend": [
+      "React",
+      "Next.js",
+      "Angular",
+      "HTML5",
+      "CSS3",
+      "Tailwind CSS",
+      "Material UI"
+    ],
+    "databases": [
+      "PostgreSQL",
+      "Oracle DB",
+      "MySQL",
+      "MongoDB"
+    ],
+    "devopsAndSecurity": [
+      "Docker",
+      "Kubernetes",
+      "CI/CD (Harness, GitLab CI, Jenkins)",
+      "Linux",
+      "Nginx",
+      "Consul",
+      "Keycloak",
+      "Git",
+      "Terraform",
+      "Ansible"
+    ],
+    "aiAndData": [
+      "LLMs",
+      "RAG",
+      "embeddings",
+      "vector databases",
+      "prompt engineering",
+      "LangChain",
+      "CrewAI",
+      "document extraction/OCR"
+    ],
+    "cloud": [
+      "AWS (KodeKloud hands-on labs)"
+    ],
+    "monitoring": [
+      "health endpoints (liveness/readiness)",
+      "structured logs and log levels",
+      "technical investigation"
+    ]
+  },
+
+  "shorts": [
+  {
+    "title": "A lot about claude",
+    "url": "https://www.tiktok.com/@make_ai_your_best/video/7721509838248840481?lang=fr",
+    "cover": "/covers/vid1.jpg"
+  },
+  {
+    "title": "API VS MCP",
+    "url": "https://www.tiktok.com/@make_ai_your_best/video/7721713611143400743?is_from_webapp=1&sender_device=pc&web_id=7722967868838888980",
+    "cover": "/covers/vid2.webp"
+  },
+  {
+    "title": "ملخص عملي وشامل في تطوير الباك إند لمدة 7 ساعات: مفاهيم، قواعد بيانات، وبناء أنظمة قابلة للتوسع. Part 1/2",
+    "url": "https://www.tiktok.com/@make_ai_your_best/video/7722485592637885729?is_from_webapp=1&sender_device=pc&web_id=7722967868838888980",
+    "cover": "/covers/vid3.jpg"
+  },
+  {
+    "title": "ملخص عملي وشامل في تطوير الباك إند لمدة 7 ساعات: مفاهيم، قواعد بيانات، وبناء أنظمة قابلة للتوسع. Part 2/2",
+    "url": "https://www.tiktok.com/@make_ai_your_best/video/7722485619443780897?is_from_webapp=1&sender_device=pc&web_id=7722967868838888980",
+    "cover": "/covers/vid4.jpg"
+  }
+],
+
+  "education": [
+    {
+      "degree": "State Engineering Degree in Computer Engineering",
+      "school": "ENSA Oujda, Mohammed First University (UMP)",
+      "dates": "2021 – 2026",
+      "notes": ""
+    }
+  ],
+  "certifications": [
+    "Cisco CCNA",
+    "Harness CI/CD Certified",
+    "Oracle OCI Generative AI (2025)",
+    "HackerRank Problem Solving (2025)",
+    "Advanced Java (Udemy, 2025)"
+  ],
+  "links": {
+    "linkedin": "https://linkedin.com/in/ayoubaitchikh/",
+    "github": "https://github.com/Xcoder2003X",
+    "email": "mailto:ayoub.aitchikh23@ump.ac.ma"
+  }
+}

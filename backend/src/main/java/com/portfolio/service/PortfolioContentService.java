@@ -27,6 +27,7 @@ public class PortfolioContentService {
     private final PortfolioProperties properties;
     private final ObjectMapper objectMapper;
     private Portfolio portfolio;
+    private String contentPath;
 
     public PortfolioContentService(PortfolioProperties properties, ObjectMapper objectMapper) {
         this.properties = properties;
@@ -35,22 +36,80 @@ public class PortfolioContentService {
 
     @PostConstruct
     void loadAndValidate() {
-        Path path = Path.of(properties.contentPath()).toAbsolutePath().normalize();
-        if (!Files.exists(path)) {
-            throw new IllegalStateException("Portfolio content file not found: " + path);
+        // Try paths in order of preference: env var, properties, CWD-relative, absolute paths
+        List<String> pathsToTry = new ArrayList<>();
+
+        // 1. Environment variable
+        String envPath = System.getenv("PORTFOLIO_CONTENT_PATH");
+        if (envPath != null && !envPath.isBlank()) {
+            pathsToTry.add(envPath);
         }
-        if (!Files.isRegularFile(path)) {
-            throw new IllegalStateException("Portfolio content path is not a file: " + path);
+
+        // 2. Properties default (from application.properties)
+        String propsPath = properties.contentPath();
+        if (propsPath != null && !propsPath.isBlank()) {
+            pathsToTry.add(propsPath);
+        }
+
+        // 3. CWD-relative paths
+        String userDir = System.getProperty("user.dir");
+        if (userDir != null) {
+            pathsToTry.add(userDir + "/content/portfolio.json");
+            pathsToTry.add(userDir + "/portfolio.json");
+        }
+
+        // 4. Absolute Docker paths
+        pathsToTry.add("/app/content/portfolio.json");
+        pathsToTry.add("/app/portfolio.json");
+
+        // 5. Relative to JAR location (common in Docker)
+        pathsToTry.add("content/portfolio.json");
+        pathsToTry.add("../content/portfolio.json");
+
+        boolean found = false;
+        Path foundPath = null;
+
+        for (String pathStr : pathsToTry) {
+            if (pathStr == null || pathStr.isBlank()) continue;
+            Path path = Path.of(pathStr).toAbsolutePath().normalize();
+            if (Files.exists(path) && Files.isRegularFile(path)) {
+                this.contentPath = pathStr;
+                found = true;
+                foundPath = path;
+                log.info("Found portfolio content at: {}", path);
+                break;
+            }
+        }
+
+        if (!found) {
+            // Last resort: try to find any portfolio.json on the filesystem
+            try {
+                java.util.stream.Stream<Path> paths = java.nio.file.Files.walk(java.nio.file.Paths.get("/"));
+                paths.filter(p -> p.getFileName().toString().equals("portfolio.json"))
+                     .findFirst().ifPresent(p -> {
+                        this.contentPath = p.toAbsolutePath().toString();
+                        foundPath = p;
+                        found = true;
+                        log.info("Found portfolio content via wildcard search: {}", p);
+                    });
+            } catch (Exception e) {
+                // ignore
+            }
+        }
+
+        if (!found) {
+            throw new IllegalStateException("Portfolio content file not found. Tried " + pathsToTry.size() + " paths. "
+                + "Set PORTFOLIO_CONTENT_PATH env var or place content/portfolio.json in the container.");
         }
 
         final Portfolio loaded;
-        try (InputStream input = Files.newInputStream(path)) {
+        try (InputStream input = Files.newInputStream(foundPath)) {
             loaded = objectMapper.readValue(input, Portfolio.class);
         } catch (IOException e) {
-            throw new IllegalStateException("Failed to read portfolio content: " + path, e);
+            throw new IllegalStateException("Failed to read portfolio content: " + foundPath, e);
         }
 
-        validate(loaded, path);
+        validate(loaded, foundPath);
         this.portfolio = normalize(loaded);
     }
 

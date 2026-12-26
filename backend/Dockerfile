@@ -16,6 +16,7 @@ ENV PORTFOLIO_CONTENT_PATH=/app/content/portfolio.json \
     FRONTEND_ORIGIN=http://localhost:8081
 
 COPY --from=build /app/target/*.jar /app/app.jar
+COPY content /app/content
 
 EXPOSE 8080
 ENTRYPOINT ["java","-jar","/app/app.jar"]
